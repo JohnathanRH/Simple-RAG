@@ -1,0 +1,8 @@
+# SDSS J1240+6710
+
+SDSS J1240+6710 or SDSS J124043.01+671034.68, nicknamed Dox by its discoverers, is a white dwarf in the constellation Draco. It was discovered by Kepler de Souza Oliveira, Detlev Koester and Gustavo Ourique. It is unusual for having an atmosphere of almost pure oxygen. The atmosphere also has a detectable amount of magnesium, neon (under 4%) and silicon, but no hydrogen, helium or carbon. A possible explanation for the unusual composition would be if its mass were close to the limit for collapsing to a neutron star. However, its mass is only 0.56 solar masses, below the mass expected for a star that could convert carbon to oxygen, neon and magnesium.
+The star was originally catalogued in the catalogue of new white dwarf stars from the Data Release 12 of the Sloan Digital Sky Survey.  Gustavo Ourique, an undergraduate in Physics at Universidade Federal do Rio Grande do Sul, identified the star's unique spectrum, working under the advice of Dr. Kepler Oliveira (S.O. Kepler). The star's spectrum was modeled by Dr. Detlev Koester, characterizing its composition, temperature and mass.
+In 2020, the star was discovered to be moving at an unusually high velocity. There is no fully-confirmed explanation for this. There are various theories put forth as to possible reasons for this. Some researchers indicate this may be due to a supernova that has not been observed yet, and which would cause this star to move at high velocities.
+However, there is no definitive data that can absolutely prove that this is what happened. Astronomers note that some supernovas are difficult to detect, especially if they do not contain the element nickel, which is a key indicator for such events.
+
+References

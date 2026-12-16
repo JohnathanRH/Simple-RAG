@@ -1,0 +1,16 @@
+# Fast blue optical transient
+
+In astronomy, a fast blue optical transient (FBOT), or more specifically, luminous fast blue optical transient (LFBOT), is an explosive transient event similar to supernovae and gamma-ray bursts with high optical luminosity, rapid evolution, and predominantly blue emission. The origins of such explosions are currently unclear, with events occurring at not more than 0.1% of the typical core-collapse supernova rate. This class of transients initially emerged from large sky surveys at cosmological distances, yet in recent years a small number have been discovered in the local Universe, most notably SN 2018cow.
+The precise definition of what constitutes a 'fast blue optical transient' is currently contentious in the literature, largely defined by the observational properties rather than the underlying mechanisms/objects. Even within the class, growing samples of candidates are beginning to reveal significant variation in properties when the objects are studied in greater detail, potentially indicative of different progenitor channels or explosion mechanisms.
+
+List
+
+See also
+Gamma-ray burst
+Intermediate luminosity optical transient
+Supernova
+
+References
+
+External links
+Video (29:36) – Fast optical transients on YouTube (2016; Harvard University)

@@ -1,0 +1,56 @@
+# List of unexplained explosion events
+
+A meteor air burst is an air burst caused by a meteor exploding within a planetary body's atmosphere after entering, before actually colliding with the planetary surface (lithosphere or hydrosphere). It is a type of impact event that generates a measurable shock wave but does not leave behind any typical impact structure in the crust.
+Aerodynamic heating causes meteors to become so-called fireballs or bolides, with the brightest ones known as superbolides. Such meteors were originally asteroids and comets of a few to several tens of meters in diameter, which separates them from the much smaller and far more common meteoroids that usually burn up quickly upon atmospheric entry as "shooting stars". Extremely bright fireballs traveling across the sky are often witnessed from a distance, such as the 1947 Sikhote-Alin meteor and the 2013 Chelyabinsk meteor. If the bolide is large and dense enough, it may survive long enough into the atmospheric entry to build up a spectacular mid-air explosion (i.e. air burst), or to impact the planetary surface as a meteorite and leave behind a distinct impact crater.
+Prior to the 20th century, only a very small number of meteor air bursts were ever detected, and even fewer documented. The most powerful known meteor air burst in the modern era was the 1908 Tunguska event, during which a rocky meteoroid about 50–60 m (160–200 ft) in size exploded at an altitude of 5–10 km (16,000–33,000 ft) over a sparsely populated forest in the Podkamennaya Tunguska region of Central Siberia. The resulting shock wave flattened an estimated 30 million trees over a 2,150 km2 (830 sq mi) area, and may have killed 3 people. Modern developments in infrasound detection by the Comprehensive Nuclear-Test-Ban Treaty Organization and infrared Defense Support Program satellite technology have increased the likelihood of detecting meteor air bursts.
+
+Explanation
+Meteors from outer space enter the Earth's atmosphere traveling at speeds of at least 11 km/s (24,610 mph) and often much faster. Despite moving through the rarified upper reaches of the atmosphere, the immense speed at which a meteor travels rapidly compresses the air in its path. The meteor then experiences what is known as ram pressure, as the air in front of the meteor is compressed. The temperature quickly rises not due to friction, rather due to an adiabatic process, a consequence of air molecules and atoms being forced to occupy a smaller space. Ram pressure and the resultant very high temperatures cause the meteor to become a fireball (bolide) that is visible from distance, and are the reason why few meteors make it all the way to the ground as meteorites, as most meteor simply burn up or are ablated into tiny fragments mid-flight. Larger or more solid meteors may instead explode in a spectacular airburst when enough energy has been accumulated and suddenly released after overcoming the strength of materials within the meteor.
+
+Airburst explosions
+The use of the term explosion is somewhat loose in this context, and can be confusing. This confusion is exacerbated by the tendency for airburst energies to be expressed in terms of nuclear weapon yields, as when the Tunguska event airburst is given a rating in megatons of TNT. Large meteoroids do not explode in the sense of chemical or nuclear explosives. Rather, at a critical moment in its atmospheric entry the enormous ram pressure experienced by the leading face of the meteoroid converts the body's immense momentum into a force blowing it apart over a nearly instantaneous span of time. That is, the mass of the meteoroid suddenly ceases to move at orbital speeds when it breaks up. Conservation of energy implies much of this orbital velocity is converted into heat.
+In essence, the meteoroid is ripped apart by its own speed. This occurs when fine tendrils of superheated air force their way into cracks and faults in the leading face's surface. Once this high pressure plasma gains entry to the meteoroid's interior it exerts tremendous force on the body's internal structure. This occurs because the superheated air now exerts its pressure over a much larger surface area, as when the wind suddenly fills a sail. This sudden rise in the force exerted on the meteoroid overwhelms the body's structural integrity and it begins to break up. The breakup of the meteoroid yields an even larger total surface area for the superheated air to act upon and a cycle of amplification rapidly occurs. This is the explosion, and it causes the meteoroid to disintegrate with hypersonic velocity, a speed comparable to that of explosive detonation.
+Air bursts have been recognized as a significant impact threat by the planetary defense community since at least 2010, when the National Academy of Sciences, citing Boslough and Crawford, recommended that "Because recent studies of meteor airbursts have suggested that near-Earth objects as small as 30 to 50 meters in diameter could be highly destructive, surveys should attempt to detect as many 30- to 50-meter-diameter objects as possible."
+
+Frequency
+The table from Earth Impact Effects Program (EIEP) estimates the average frequency of airbursts and their energy yield in kilotons (kt) or megatons (Mt) of TNT equivalent.
+
+Events
+
+Before the 20th century
+While airbursts undoubtedly happened prior to the 20th century, reliable reports of such are sparse. A possible example is the Qingyang event of 1490, which had an unknown energy yield but was reportedly powerful enough to cause 10,000 deaths. Modern researchers are sceptical about the figure, but had the Tunguska event occurred over a highly populous district, it might have caused a similar level of destruction.
+A study published in 2020 claimed that on 22 August 1888, a meteorite killed a man and left another paralyzed in Sulaymaniyah, Iraq, as reported by the local governor to Sultan Abdul Hamid II of the Ottoman Empire.
+
+After 1900
+Depending on the energy estimates, there were only 3–4 known airbursts in the years 1900–1999 with energy yield greater than 80 kilotons (in 1908, 1930?, 1932?, and 1963),  slightly greater than the estimate of 3.8 in the EIEP table since airbursts over uninhabited land and ocean were not monitored before mid-century.  However, the 1963 event may have not been a meteor but instead a nuclear test. Most values for the 1930 Curuçá River event put it well below 1 megaton, comparable to the Chelyabinsk meteor and Kamchatka superbolide. The Comprehensive Nuclear-Test-Ban Treaty Organization and modern technology have improved multiple detection of airbursts with energy yield 1–2 kilotons every year within the last decade.
+The first airburst of the 21st century with yield greater than 100 kilotons came from the 2013 Chelyabinsk meteor, which had an estimated diameter of 20 metres.
+
+Note: For sorting purposes, location is given in "general:specific" format. For example, "Europe: Spain". This table contains a chronological list of events with a large yield at least 3 kilotons since 2005, with earlier or smaller events included if widely covered in the media.
+
+Airbursts per year
+As of January 2026, the number of airbursts each year since 2005, as reported in the JPL Fireball and Bolide Reports are:
+
+On average 32.2 airbursts are recorded each year, with an average energy of 1.27kt per event, 40.5kt per year, and an estimated total of 950.2kt of energy since 2005. Of note is that when excluding Chelyabinsk, that number falls to 0.68kt per event, 24.2kt per year, and 509.2kt of total energy. Chelyabinsk thus constitutes 46.3% of all airburst energy since 2005.
+
+See also
+1972 Great Daylight Fireball – assumed to be still in an Earth-crossing orbit
+2007 Carancas impact event – mostly intact until object hit the ground
+Impact event
+Asteroid impact prediction
+Meteorite fall
+List of bolides
+
+References
+
+Further reading
+Brown, P. G.; Assink, J. D.; Astiz, L.; Blaauw, R.; Boslough, M. B.; Borovička, J.; Brachet, N.; Brown, D.; Campbell-Brown, M.; Ceranna, L.; Cooke, W.; de Groot-Hedlin, C.; Drob, D. P.; Edwards, W.; Evers, L. G.; Garces, M.; Gill, J.; Hedlin, M.; Kingery, A.; Laske, G.; Le Pichon, A.; Mialle, P.; Moser, D. E.; Saffer, A.; Silber, E.; Smets, P.; Spalding, R. E.; Spurný, P.; Tagliaferri, E.; et al. (2013). "A 500-kiloton airburst over Chelyabinsk and an enhanced hazard from small impactors". Nature. 503 (7475): 238–241. Bibcode:2013Natur.503..238B. doi:10.1038/nature12741. hdl:10125/33201. PMID 24196713. S2CID 4450349. Archived from the original on 2023-02-15. Retrieved 2023-02-17.
+de la Fuente Marcos, C.; de la Fuente Marcos, R. (2015). "Recent multi-kiloton impact events: are they truly random?". Monthly Notices of the Royal Astronomical Society: Letters. 446 (1): L31–L35. arXiv:1409.0452. Bibcode:2015MNRAS.446L..31D. doi:10.1093/mnrasl/slu144. S2CID 118467101.
+Yau, Kevin; Weissman, Paul; Yeomans, Donald (1994). "Meteorite falls in China and some related human casualty events". Meteoritics. 29 (6): 864–871. Bibcode:1994Metic..29..864Y. doi:10.1111/j.1945-5100.1994.tb01101.x. ISSN 0026-1114.
+
+External links
+Asteroid Impacts on Earth More Powerful than Nuclear Bomb Archived 2014-04-22 at the Wayback Machine (YouTube)
+Asteroid impacts larger than 1 kiloton of TNT Archived 2017-11-24 at the Wayback Machine
+New Map Shows Frequency of Small Asteroid Impacts, Provides Clues on Larger Asteroid Population Archived 2014-11-15 at the Wayback Machine (Bolide events from 1994 to 2013 for asteroids ~1+ meter in diameter)
+Fireball and Bolide Reports Archived 2017-03-14 at the Wayback Machine (JPL)
+Newspaper archives drop hints about the Chelyabinsk event and other superbolides Archived 2014-12-17 at the Wayback Machine
+Earth Impact Effects Program Archived 2024-01-24 at the Wayback Machine
