@@ -11,8 +11,6 @@ from app.rag_chain import create_rag_chain
 
 
 def use_utf8_console():
-    """Windows consoles still default to cp1252, which cannot print the
-    emoji or the accented characters found in the scraped articles."""
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -26,10 +24,8 @@ def show_loading(stop):
 
 
 def build_vector_store(corpus_path: str):
-    """Create the vector store, reusing the cached FAISS index when possible."""
     index_path = ""
     if INDEX_PATH:
-        # One cache folder per corpus, so switching corpora cannot mix indexes.
         index_path = str(Path(INDEX_PATH) / Path(corpus_path).name)
 
     if index_path:

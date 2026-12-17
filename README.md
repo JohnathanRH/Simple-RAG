@@ -122,6 +122,70 @@ Other options:
 The FAISS index is cached in `data/.cache/<corpus>/`, so only the first run
 pays for embedding the whole corpus. Delete that folder to rebuild it.
 
+## 5. Evaluate it with RAGAS
+
+`evaluate_rag.py` runs the real pipeline over the questions in
+`data/eval_questions.json` and scores the answers with
+[RAGAS](https://docs.ragas.io/):
+
+| Metric | Question it answers |
+| --- | --- |
+| `faithfulness` | is every claim in the answer supported by the retrieved context? |
+| `answer_relevancy` | does the answer actually address the question? |
+| `context_precision` | are the retrieved chunks relevant, and ranked well? |
+| `context_recall` | does the retrieved context cover the reference answer? |
+
+```bash
+.venv\Scripts\python.exe -m pip install ragas
+.venv\Scripts\python.exe evaluate_rag.py            # all questions
+.venv\Scripts\python.exe evaluate_rag.py --limit 3  # quick pass
+```
+
+The script writes `data/ragas_report.json` with the mean scores, the
+per-question scores, every answer and every retrieved chunk.
+
+The gold answer for a question is the hand-written reference in
+`data/eval_references.json` (one per article). Earlier versions derived the
+reference from the article's first paragraph, which is wrong for articles
+whose opening section is not the one being asked about - the *Bell Island
+boom* article opens with the geography of the island, so the reference was
+about the island while the answer was about the boom.
+
+**The judge is the same 2B model** that answers the questions - that is the
+constraint of the assignment (no API key, everything local). A 2B judge is
+noisy: it often rates an answer as perfectly faithful, so treat the absolute
+numbers as indicative and use the per-question table to spot retrieval
+problems. The two lexical scores in the report need no judge at all and show
+how much of the verdict is real signal.
+
+### Making the evaluation fast enough
+
+The judge makes dozens of calls, and on a CPU-only laptop that is slow.
+LM Studio loads the model with `--threads 1`, which wastes most of the CPU.
+`serve_fast.bat` starts the same GGUF with all four threads on port 1235:
+
+```bat
+serve_fast.bat
+```
+
+then, in a second terminal:
+
+```bat
+set CHAT_BASE_URL=http://127.0.0.1:1235/v1
+set EMBED_BASE_URL=http://127.0.0.1:1234/v1
+.venv\Scripts\python.exe evaluate_rag.py
+```
+
+That is roughly a 4x speed-up (prefill ~22 tokens/s instead of ~5, decoding
+~7.5 tokens/s instead of ~2.8).
+
+Answers can also be re-scored without answering the questions again, e.g.
+after editing a reference:
+
+```bat
+.venv\Scripts\python.exe evaluate_rag.py --reuse data/ragas_report_v4_chunkfix.json
+```
+
 ## How the pieces fit together
 
 | File | Role |
@@ -157,3 +221,33 @@ pays for embedding the whole corpus. Delete that folder to rebuild it.
 - **Connection errors?** Check that the LM Studio server is running and that
   the port in `.env` matches it. If LM Studio has server authentication
   enabled, put its token in `OPENAI_API_KEY`.
+
+## Evaluation results
+
+`evaluate_rag.py` writes `data/ragas_report.json`, which contains the mean
+scores, the per-question scores, every answer and every retrieved chunk.
+The table below is filled in from that file after a run.
+
+The two lexical numbers are included on purpose: they need no judge model, so
+they show how much of the LLM judge's verdict is real signal and how much is
+a 2B model being agreeable.
+
+### What the first run uncovered
+
+The first evaluation failed one question badly (*"What was the Skyquake in
+New York in 1993?"*: faithfulness 0.00, answer relevancy 0.00). The cause
+was in the chunker, not in the model:
+
+```
+context 0: A skyquake is a phenomenon where a loud sound is reported ...   <- no title
+context 1: # Skyquake                                                    <- title only, no text
+context 2: Bell Island Boom | On Sunday, April 2, 1978, a huge bang ...  <- wrong article
+```
+
+`RecursiveCharacterTextSplitter` cuts on blank lines, so the `# Title` line
+of an article ended up alone in a chunk of its own. That chunk carries no
+information but matches every query that mentions the topic, and it pushed
+the real text out of the top-3.
+
+`app/document_loader.py` now puts the title back on top of every chunk and
+drops the title-only chunks (646 chunks instead of 657).

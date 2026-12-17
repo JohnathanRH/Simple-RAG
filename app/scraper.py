@@ -1,16 +1,3 @@
-"""Scrape the Wikipedia category "Unexplained phenomena" into a local corpus.
-
-The scraper uses the MediaWiki API instead of scraping the HTML of the category
-page: the API returns the same article list in a stable, machine-readable form
-and exposes a plain-text version of every article, so no HTML parsing is
-needed.
-
-Outputs (see `output_dir`):
-  * one .txt file per article, used by the RAG indexer
-  * <name>.jsonl, one JSON object per article, ready to be turned into a
-    chat fine-tuning dataset if the assignment moves in that direction
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -26,18 +13,12 @@ from urllib.request import Request, urlopen
 API_URL = "https://en.wikipedia.org/w/api.php"
 CATEGORY = "Category:Unexplained phenomena"
 
-# Wikipedia's robot policy asks for a descriptive User-Agent with contact info.
 DEFAULT_USER_AGENT = "SimpleRagCoursework/1.0 (student assignment; https://github.com/)"
 
-REQUEST_DELAY = 0.34  # be polite; one request every ~0.3s
+REQUEST_DELAY = 0.34
+
 
 def build_ssl_context() -> ssl.SSLContext | None:
-    """Find a CA bundle that lets urllib verify Wikipedia's certificate.
-
-    Python builds for Windows (python.org, MSYS2, Conda) do not always ship a
-    usable CA store, so the usual locations are probed before giving up.
-    Returns None when the default context should be used.
-    """
     candidates: list[str] = []
 
     env_file = os.getenv("SSL_CERT_FILE")
@@ -45,7 +26,7 @@ def build_ssl_context() -> ssl.SSLContext | None:
         candidates.append(env_file)
 
     try:
-        import certifi  # type: ignore
+        import certifi
 
         candidates.append(certifi.where())
     except ImportError:
@@ -74,7 +55,6 @@ def build_ssl_context() -> ssl.SSLContext | None:
 def _api_get(
     params: dict, user_agent: str, context: ssl.SSLContext | None, retries: int = 3
 ) -> dict:
-    """Call the MediaWiki API and return the decoded JSON payload."""
     url = f"{API_URL}?{urlencode({'format': 'json', 'formatversion': '2', **params})}"
     request = Request(url, headers={"User-Agent": user_agent, "Accept": "application/json"})
 
@@ -95,11 +75,6 @@ def _api_get(
 def fetch_category_articles(
     category: str, user_agent: str, context: ssl.SSLContext | None
 ) -> list[str]:
-    """Return the titles of the articles directly listed in the category.
-
-    Subcategories are skipped on purpose: only the pages shown on the category
-    page itself are collected.
-    """
     titles: list[str] = []
     continuation: dict | None = None
 
@@ -108,7 +83,7 @@ def fetch_category_articles(
             "action": "query",
             "list": "categorymembers",
             "cmtitle": category,
-            "cmtype": "page",  # ns=0 only, i.e. no subcategories and no files
+            "cmtype": "page",
             "cmlimit": "500",
         }
         if continuation:
@@ -128,12 +103,6 @@ def fetch_category_articles(
 def fetch_extracts(
     titles: list[str], user_agent: str, context: ssl.SSLContext | None
 ) -> dict[str, str]:
-    """Return {title: plain-text article body} for every requested title.
-
-    The extracts API only returns one *full* article per request, so every
-    title is fetched on its own.  Redirects are resolved by the API; the
-    original title is kept as the key.
-    """
     extracts: dict[str, str] = {}
 
     for number, title in enumerate(titles, start=1):
@@ -169,12 +138,6 @@ def fetch_extracts(
 
 
 def clean_text(text: str) -> str:
-    """Normalise the raw extract into a compact, chunk-friendly document.
-
-    Paragraph breaks are kept (collapsed to a single blank line) because the
-    chunker splits on them: a paragraph is a much better retrieval unit than
-    an arbitrary slice of characters.
-    """
     lines = [line.rstrip() for line in text.splitlines()]
 
     out: list[str] = []
@@ -192,7 +155,6 @@ def clean_text(text: str) -> str:
 
 
 def slugify(title: str) -> str:
-    """Turn an article title into a safe file name."""
     keep = []
     for char in title.lower():
         if char.isalnum():
@@ -206,14 +168,12 @@ def slugify(title: str) -> str:
 
 
 def build_document(title: str, text: str) -> str:
-    """Prefix the body with its title so the retriever sees the topic."""
     return f"# {title}\n\n{text}"
 
 
 def write_corpus(
     articles: dict[str, str], output_dir: Path, dataset_name: str
 ) -> tuple[int, Path]:
-    """Write one text file per article plus a JSONL dataset."""
     output_dir.mkdir(parents=True, exist_ok=True)
     jsonl_path = output_dir.parent / f"{dataset_name}.jsonl"
 
@@ -260,7 +220,6 @@ def scrape(
     print("Downloading article text...")
     articles = fetch_extracts(titles, user_agent, context)
 
-    # Drop stubs; they add noise to the index without carrying information.
     kept = {
         title: text
         for title, text in articles.items()
@@ -276,7 +235,7 @@ def scrape(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--category", default=CATEGORY)
     parser.add_argument("--output-dir", default="data/unexplained")
     parser.add_argument("--dataset-name", default="unexplained_phenomena")

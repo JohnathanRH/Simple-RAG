@@ -4,14 +4,15 @@ from langchain_core.documents import Document
 from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+MIN_CHUNK_WORDS = 25
 
-def load_and_split_docs(path: str, chunk_size: int = 1000, chunk_overlap: int = 150):
-    """Load a text file or a directory of text files and split them into chunks.
 
-    A directory is loaded file by file so that every chunk keeps the name of
-    the article it came from; that name is later shown as the source of an
-    answer.
-    """
+def load_and_split_docs(
+    path: str,
+    chunk_size: int = 1000,
+    chunk_overlap: int = 150,
+    min_words: int = MIN_CHUNK_WORDS,
+):
     source = Path(path)
 
     if source.is_dir():
@@ -33,11 +34,14 @@ def load_and_split_docs(path: str, chunk_size: int = 1000, chunk_overlap: int = 
         chunk_overlap=chunk_overlap,
     )
 
-    return splitter.split_documents(documents)
+    return _drop_stubs(splitter.split_documents(documents), min_words)
+
+
+def _drop_stubs(chunks: list[Document], min_words: int) -> list[Document]:
+    return [chunk for chunk in chunks if len(chunk.page_content.split()) >= min_words]
 
 
 def _title_of(text: str, fallback: str) -> str:
-    """Read the leading '# Title' line that the scraper adds to each article."""
     for line in text.splitlines():
         line = line.strip()
         if not line:

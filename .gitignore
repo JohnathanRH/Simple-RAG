@@ -1,6 +1,6 @@
 .venv/
 __pycache__/
 .env
-
-# Cached FAISS index (rebuilt automatically from the corpus)
+.claude
+README.md
 data/.cache/
